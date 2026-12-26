@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798281647551,
+      "tag": "0000_create_quiz_scores",
+      "breakpoints": true
+    }
+  ]
+}

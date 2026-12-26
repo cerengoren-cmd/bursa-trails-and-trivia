@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtaturkRouteImport } from './routes/ataturk'
+import { Route as BursasporRouteImport } from './routes/bursaspor'
+import { Route as DogaRouteImport } from './routes/doga'
+import { Route as GorsellerRouteImport } from './routes/gorseller'
+import { Route as KulturRouteImport } from './routes/kultur'
+import { Route as TarihRouteImport } from './routes/tarih'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtaturkRoute = AtaturkRouteImport.update({
+  id: '/ataturk',
+  path: '/ataturk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BursasporRoute = BursasporRouteImport.update({
+  id: '/bursaspor',
+  path: '/bursaspor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DogaRoute = DogaRouteImport.update({
+  id: '/doga',
+  path: '/doga',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GorsellerRoute = GorsellerRouteImport.update({
+  id: '/gorseller',
+  path: '/gorseller',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KulturRoute = KulturRouteImport.update({
+  id: '/kultur',
+  path: '/kultur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarihRoute = TarihRouteImport.update({
+  id: '/tarih',
+  path: '/tarih',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ataturk': typeof AtaturkRoute
+  '/bursaspor': typeof BursasporRoute
+  '/doga': typeof DogaRoute
+  '/gorseller': typeof GorsellerRoute
+  '/kultur': typeof KulturRoute
+  '/tarih': typeof TarihRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ataturk': typeof AtaturkRoute
+  '/bursaspor': typeof BursasporRoute
+  '/doga': typeof DogaRoute
+  '/gorseller': typeof GorsellerRoute
+  '/kultur': typeof KulturRoute
+  '/tarih': typeof TarihRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ataturk': typeof AtaturkRoute
+  '/bursaspor': typeof BursasporRoute
+  '/doga': typeof DogaRoute
+  '/gorseller': typeof GorsellerRoute
+  '/kultur': typeof KulturRoute
+  '/tarih': typeof TarihRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ataturk'
+    | '/bursaspor'
+    | '/doga'
+    | '/gorseller'
+    | '/kultur'
+    | '/tarih'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ataturk'
+    | '/bursaspor'
+    | '/doga'
+    | '/gorseller'
+    | '/kultur'
+    | '/tarih'
+  id:
+    | '__root__'
+    | '/'
+    | '/ataturk'
+    | '/bursaspor'
+    | '/doga'
+    | '/gorseller'
+    | '/kultur'
+    | '/tarih'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtaturkRoute: typeof AtaturkRoute
+  BursasporRoute: typeof BursasporRoute
+  DogaRoute: typeof DogaRoute
+  GorsellerRoute: typeof GorsellerRoute
+  KulturRoute: typeof KulturRoute
+  TarihRoute: typeof TarihRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ataturk': {
+      id: '/ataturk'
+      path: '/ataturk'
+      fullPath: '/ataturk'
+      preLoaderRoute: typeof AtaturkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bursaspor': {
+      id: '/bursaspor'
+      path: '/bursaspor'
+      fullPath: '/bursaspor'
+      preLoaderRoute: typeof BursasporRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doga': {
+      id: '/doga'
+      path: '/doga'
+      fullPath: '/doga'
+      preLoaderRoute: typeof DogaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gorseller': {
+      id: '/gorseller'
+      path: '/gorseller'
+      fullPath: '/gorseller'
+      preLoaderRoute: typeof GorsellerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kultur': {
+      id: '/kultur'
+      path: '/kultur'
+      fullPath: '/kultur'
+      preLoaderRoute: typeof KulturRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarih': {
+      id: '/tarih'
+      path: '/tarih'
+      fullPath: '/tarih'
+      preLoaderRoute: typeof TarihRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtaturkRoute: AtaturkRoute,
+  BursasporRoute: BursasporRoute,
+  DogaRoute: DogaRoute,
+  GorsellerRoute: GorsellerRoute,
+  KulturRoute: KulturRoute,
+  TarihRoute: TarihRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
