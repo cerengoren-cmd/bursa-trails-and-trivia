@@ -15,7 +15,9 @@ import { Route as BursasporRouteImport } from './routes/bursaspor'
 import { Route as DogaRouteImport } from './routes/doga'
 import { Route as GorsellerRouteImport } from './routes/gorseller'
 import { Route as KulturRouteImport } from './routes/kultur'
+import { Route as SkorTablosuRouteImport } from './routes/skor-tablosu'
 import { Route as TarihRouteImport } from './routes/tarih'
+import { Route as YarismaRouteImport } from './routes/yarisma'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,9 +49,19 @@ const KulturRoute = KulturRouteImport.update({
   path: '/kultur',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SkorTablosuRoute = SkorTablosuRouteImport.update({
+  id: '/skor-tablosu',
+  path: '/skor-tablosu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TarihRoute = TarihRouteImport.update({
   id: '/tarih',
   path: '/tarih',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YarismaRoute = YarismaRouteImport.update({
+  id: '/yarisma',
+  path: '/yarisma',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -60,7 +72,9 @@ export interface FileRoutesByFullPath {
   '/doga': typeof DogaRoute
   '/gorseller': typeof GorsellerRoute
   '/kultur': typeof KulturRoute
+  '/skor-tablosu': typeof SkorTablosuRoute
   '/tarih': typeof TarihRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +83,9 @@ export interface FileRoutesByTo {
   '/doga': typeof DogaRoute
   '/gorseller': typeof GorsellerRoute
   '/kultur': typeof KulturRoute
+  '/skor-tablosu': typeof SkorTablosuRoute
   '/tarih': typeof TarihRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +95,9 @@ export interface FileRoutesById {
   '/doga': typeof DogaRoute
   '/gorseller': typeof GorsellerRoute
   '/kultur': typeof KulturRoute
+  '/skor-tablosu': typeof SkorTablosuRoute
   '/tarih': typeof TarihRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -90,7 +108,9 @@ export interface FileRouteTypes {
     | '/doga'
     | '/gorseller'
     | '/kultur'
+    | '/skor-tablosu'
     | '/tarih'
+    | '/yarisma'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -99,7 +119,9 @@ export interface FileRouteTypes {
     | '/doga'
     | '/gorseller'
     | '/kultur'
+    | '/skor-tablosu'
     | '/tarih'
+    | '/yarisma'
   id:
     | '__root__'
     | '/'
@@ -108,7 +130,9 @@ export interface FileRouteTypes {
     | '/doga'
     | '/gorseller'
     | '/kultur'
+    | '/skor-tablosu'
     | '/tarih'
+    | '/yarisma'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,7 +142,9 @@ export interface RootRouteChildren {
   DogaRoute: typeof DogaRoute
   GorsellerRoute: typeof GorsellerRoute
   KulturRoute: typeof KulturRoute
+  SkorTablosuRoute: typeof SkorTablosuRoute
   TarihRoute: typeof TarihRoute
+  YarismaRoute: typeof YarismaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -165,11 +191,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KulturRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/skor-tablosu': {
+      id: '/skor-tablosu'
+      path: '/skor-tablosu'
+      fullPath: '/skor-tablosu'
+      preLoaderRoute: typeof SkorTablosuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tarih': {
       id: '/tarih'
       path: '/tarih'
       fullPath: '/tarih'
       preLoaderRoute: typeof TarihRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yarisma': {
+      id: '/yarisma'
+      path: '/yarisma'
+      fullPath: '/yarisma'
+      preLoaderRoute: typeof YarismaRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -182,7 +222,9 @@ const rootRouteChildren: RootRouteChildren = {
   DogaRoute: DogaRoute,
   GorsellerRoute: GorsellerRoute,
   KulturRoute: KulturRoute,
+  SkorTablosuRoute: SkorTablosuRoute,
   TarihRoute: TarihRoute,
+  YarismaRoute: YarismaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
